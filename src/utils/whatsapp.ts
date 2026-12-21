@@ -4,6 +4,13 @@ import type { CartItem, CheckoutForm } from '../types';
 
 export const GRATED_CHEESE_PRICE = 2400;
 
+export function parseCashAmount(raw: string): number | null {
+  const digits = raw.replace(/[^\d]/g, '');
+  if (!digits) return null;
+  const num = Number(digits);
+  return Number.isFinite(num) && num > 0 ? num : null;
+}
+
 export function buildWhatsAppOrderText(
   items: CartItem[],
   form: CheckoutForm,
@@ -20,6 +27,9 @@ export function buildWhatsAppOrderText(
   if (form.customerName.trim()) {
     lines.push(`👤 *Cliente:* ${form.customerName.trim()}`);
   }
+  if (form.customerPhone.trim()) {
+    lines.push(`📞 *Teléfono:* ${form.customerPhone.trim()}`);
+  }
 
   if (form.mode === 'delivery') {
     lines.push('🛵 *Entrega:* Delivery a domicilio (Envío sin cargo en zona)');
@@ -33,6 +43,19 @@ export function buildWhatsAppOrderText(
 
   lines.push(`🕒 *Turno / Horario:* ${form.timeSlot}`);
   lines.push(`💳 *Pago:* ${form.paymentMethod}`);
+
+  if (form.paymentMethod === 'Efectivo') {
+    const parsedCash = parseCashAmount(form.cashAmount);
+    if (parsedCash !== null) {
+      lines.push(`💵 *Abona con:* ${formatARS(parsedCash)}`);
+      if (parsedCash > total) {
+        lines.push(`🪙 *Vuelto a preparar:* ${formatARS(parsedCash - total)}`);
+      } else if (parsedCash === total) {
+        lines.push('🪙 *Vuelto:* Pago justo (sin vuelto)');
+      }
+    }
+  }
+
   lines.push('');
   lines.push('📋 *DETALLE DEL PEDIDO:*');
 

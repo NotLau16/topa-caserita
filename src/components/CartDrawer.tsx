@@ -20,6 +20,7 @@ import {
   buildWhatsAppOrderText,
   buildWhatsAppUrl,
   GRATED_CHEESE_PRICE,
+  parseCashAmount,
 } from '../utils/whatsapp';
 
 interface CartDrawerProps {
@@ -51,11 +52,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 }) => {
   const [form, setForm] = useState<CheckoutForm>({
     customerName: '',
+    customerPhone: '',
     mode: 'delivery',
     neighborhood: BUSINESS_INFO.deliveryZones[0],
     address: '',
     timeSlot: BUSINESS_INFO.timeSlots[0],
     paymentMethod: 'Transferencia / Mercado Pago',
+    cashAmount: '',
     extraNotes: '',
   });
   const [showPreview, setShowPreview] = useState(false);
@@ -75,6 +78,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   );
   const whatsappUrl = useMemo(() => buildWhatsAppUrl(whatsappText), [whatsappText]);
 
+  const parsedCash = useMemo(() => parseCashAmount(form.cashAmount), [form.cashAmount]);
+  const cashChange = parsedCash !== null ? parsedCash - total : null;
+
   if (!isOpen) return null;
 
   const handleSendWhatsApp = (e: React.FormEvent) => {
@@ -84,9 +90,26 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       setErrorMsg('Ingresá tu nombre para agendar tu pedido.');
       return;
     }
+    const phoneDigits = form.customerPhone.replace(/\D/g, '');
+    if (!form.customerPhone.trim() || phoneDigits.length < 6) {
+      setErrorMsg('Ingresá un número de teléfono válido para poder contactarte.');
+      return;
+    }
     if (form.mode === 'delivery' && !form.address.trim()) {
       setErrorMsg('Ingresá la dirección o manzana/casa para el envío.');
       return;
+    }
+    if (form.paymentMethod === 'Efectivo') {
+      if (parsedCash === null) {
+        setErrorMsg('Indicá con cuánto vas a pagar en efectivo así preparamos el vuelto.');
+        return;
+      }
+      if (parsedCash < total) {
+        setErrorMsg(
+          `El monto ingresado es menor al total (${formatARS(total)}). Revisá con cuánto abonás.`
+        );
+        return;
+      }
     }
     setErrorMsg('');
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -161,7 +184,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSendWhatsApp} className="flex-1 flex flex-col min-h-0">
+          <form onSubmit={handleSendWhatsApp} noValidate className="flex-1 flex flex-col min-h-0">
             <div className="flex-1 overflow-y-auto p-5 space-y-6">
               {/* Items List */}
               <div>
@@ -279,18 +302,42 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   </button>
                 </div>
 
-                {/* Customer Name */}
-                <div>
-                  <label className="block text-xs font-bold text-[#343B35] mb-1">
-                    Tu nombre *
-                  </label>
-                  <input
-                    type="text"
-                    value={form.customerName}
-                    onChange={(e) => setForm((f) => ({ ...f, customerName: e.target.value }))}
-                    placeholder="Ej: Sofía Escalante"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DFD5C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#C2492B]/30 focus:border-[#C2492B]"
-                  />
+                {/* Customer Name & Phone (both required) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-[#343B35] mb-1">
+                      Tu nombre <span className="text-[#C2492B]">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      autoComplete="name"
+                      value={form.customerName}
+                      onChange={(e) => {
+                        setForm((f) => ({ ...f, customerName: e.target.value }));
+                        if (errorMsg) setErrorMsg('');
+                      }}
+                      placeholder="Ej: Sofía Escalante"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DFD5C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#C2492B]/30 focus:border-[#C2492B]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-[#343B35] mb-1">
+                      Tu teléfono / WhatsApp <span className="text-[#C2492B]">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      autoComplete="tel"
+                      value={form.customerPhone}
+                      onChange={(e) => {
+                        setForm((f) => ({ ...f, customerPhone: e.target.value }));
+                        if (errorMsg) setErrorMsg('');
+                      }}
+                      placeholder="Ej: 387 512-3456"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DFD5C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#C2492B]/30 focus:border-[#C2492B]"
+                    />
+                  </div>
                 </div>
 
                 {/* Address if Delivery */}
@@ -352,26 +399,92 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </div>
 
                 {/* Payment */}
-                <div>
-                  <label className="block text-xs font-bold text-[#343B35] mb-1.5">
-                    Medio de pago preferido
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    {PAYMENT_OPTIONS.map((method) => (
-                      <button
-                        key={method}
-                        type="button"
-                        onClick={() => setForm((f) => ({ ...f, paymentMethod: method }))}
-                        className={`px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer transition-all text-center ${
-                          form.paymentMethod === method
-                            ? 'bg-[#18231C] text-white border-[#18231C]'
-                            : 'bg-white text-[#414942] border-[#DFD5C3]'
-                        }`}
-                      >
-                        {method}
-                      </button>
-                    ))}
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-bold text-[#343B35] mb-1.5">
+                      Medio de pago preferido
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      {PAYMENT_OPTIONS.map((method) => (
+                        <button
+                          key={method}
+                          type="button"
+                          onClick={() => {
+                            setForm((f) => ({
+                              ...f,
+                              paymentMethod: method,
+                              cashAmount: method === 'Efectivo' ? f.cashAmount : '',
+                            }));
+                            if (errorMsg) setErrorMsg('');
+                          }}
+                          className={`px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer transition-all text-center ${
+                            form.paymentMethod === method
+                              ? 'bg-[#18231C] text-white border-[#18231C]'
+                              : 'bg-white text-[#414942] border-[#DFD5C3]'
+                          }`}
+                        >
+                          {method}
+                        </button>
+                      ))}
+                    </div>
                   </div>
+
+                  {/* Cash amount & automatic change calculator */}
+                  {form.paymentMethod === 'Efectivo' && (
+                    <div className="p-3.5 rounded-xl bg-[#FBEAC3]/45 border border-[#E5B230]/55 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <label
+                          htmlFor="cash-amount-input"
+                          className="text-xs font-bold text-[#18231C]"
+                        >
+                          ¿Con cuánto vas a pagar? <span className="text-[#C2492B]">*</span>
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setForm((f) => ({ ...f, cashAmount: String(Math.round(total)) }));
+                            if (errorMsg) setErrorMsg('');
+                          }}
+                          className="text-[11px] font-bold text-[#C2492B] hover:underline cursor-pointer"
+                        >
+                          Pago justo ({formatARS(total)})
+                        </button>
+                      </div>
+
+                      <div className="relative">
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-mono font-bold text-[#5E655E]">
+                          $
+                        </span>
+                        <input
+                          id="cash-amount-input"
+                          type="text"
+                          inputMode="numeric"
+                          required
+                          value={form.cashAmount}
+                          onChange={(e) => {
+                            setForm((f) => ({ ...f, cashAmount: e.target.value }));
+                            if (errorMsg) setErrorMsg('');
+                          }}
+                          placeholder={`Ej: ${Math.ceil(total / 10000) * 10000}`}
+                          className="w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-white border border-[#DFD5C3] text-sm font-mono font-semibold text-[#1A1F1B] focus:outline-none focus:ring-2 focus:ring-[#C2492B]/30 focus:border-[#C2492B]"
+                        />
+                      </div>
+
+                      {cashChange !== null && (
+                        <p
+                          className={`text-xs font-semibold ${
+                            cashChange >= 0 ? 'text-emerald-700' : 'text-[#C2492B]'
+                          }`}
+                        >
+                          {cashChange > 0
+                            ? `Vuelto a preparar: ${formatARS(cashChange)}`
+                            : cashChange === 0
+                              ? 'Pago justo — no necesitás vuelto.'
+                              : `Faltan ${formatARS(Math.abs(cashChange))} para cubrir el total.`}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* 1-click Grated Cheese Upsell */}

@@ -47,11 +47,13 @@ export type PaymentMethod =
 
 export interface CheckoutForm {
   customerName: string;
+  customerPhone: string;
   mode: FulfillmentMode;
   neighborhood: string;
   address: string;
   timeSlot: string;
   paymentMethod: PaymentMethod;
+  cashAmount: string;
   extraNotes: string;
 }
 
