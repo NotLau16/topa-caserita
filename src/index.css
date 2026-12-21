@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-sage-deep: #18231C;
+  --color-sage-dark: #223127;
+  --color-sage: #5A6E59;
+  --color-sage-soft: #7E927C;
+  --color-semolina: #FAF5EB;
+  --color-semolina-deep: #F1E8D7;
+  --color-cream-badge: #FBEAC3;
+  --color-yolk: #E5B230;
+  --color-yolk-bright: #F4CA55;
+  --color-ragu: #C2492B;
+  --color-ragu-dark: #9F381E;
+  --color-ink: #1A1F1B;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-semolina);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle scalloped awning stripe motif inspired by Topa Caserita's Lacroze 810 storefront */
+.awning-stripe {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #F4CA55 0px,
+    #F4CA55 24px,
+    #FAF5EB 24px,
+    #FAF5EB 48px
+  );
+}
+
+/* Intro Splash animations */
+@keyframes topa-intro-logo {
+  0% { opacity: 0; transform: scale(0.78) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes topa-intro-wipe {
+  0% { clip-path: inset(0 100% 0 0); transform: translateX(-14px); opacity: 0.4; }
+  100% { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
+}
+@keyframes topa-intro-text {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes topa-intro-bar {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+.topa-intro-logo {
+  animation: topa-intro-logo 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.topa-intro-wipe {
+  animation: topa-intro-wipe 0.72s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
+.topa-intro-text {
+  animation: topa-intro-text 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
+}
+.topa-intro-bar {
+  transform-origin: left center;
+  animation: topa-intro-bar 1.85s cubic-bezier(0.45, 0, 0.25, 1) 0.25s both;
+}
+
+/* Gentle fade-up entrance for reviews pager */
+@keyframes soft-fade {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-soft-fade {
+  animation: soft-fade 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth infinite rightward marquee for Google Maps reviews */
+@keyframes reviews-marquee-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.animate-reviews-right {
+  display: flex;
+  width: max-content;
+  animation: reviews-marquee-right 38s linear infinite;
+}
+.reviews-marquee-wrap:hover .animate-reviews-right {
+  animation-play-state: paused;
+}
+
+/* Playful bingo drum & ball roll animation for meal picker */
+@keyframes bingo-drum-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(120deg) scale(1.08); }
+  55% { transform: rotate(260deg) scale(0.96); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes bingo-ball-drop {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.75) rotate(-15deg); }
+  60% { opacity: 1; transform: translateY(3px) scale(1.06) rotate(6deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+.animate-bingo-spin {
+  animation: bingo-drum-spin 0.65s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+.animate-bingo-pop {
+  animation: bingo-ball-drop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-left {
+  transform: translate3d(-26px, 0, 0);
+}
+.reveal-right {
+  transform: translate3d(26px, 0, 0);
+}
+.reveal-scale {
+  transform: scale(0.95) translate3d(0, 12px, 0);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Subtle slow Ken Burns zoom on hero background */
+@keyframes hero-ken-burns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+.hero-bg-motion {
+  animation: hero-ken-burns 18s ease-out forwards;
+}
+
+/* Subtle flour/steam ambient float */
+@keyframes warm-drift {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+  20% { opacity: 0.45; }
+  80% { opacity: 0.3; }
+  100% { transform: translateY(-42px) translateX(10px); opacity: 0; }
+}
+.warm-spark {
+  animation: warm-drift var(--dur, 10s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero-bg-motion,
+  .warm-spark,
+  .topa-intro-logo,
+  .topa-intro-wipe,
+  .topa-intro-text,
+  .topa-intro-bar,
+  .animate-soft-fade,
+  .animate-reviews-right,
+  .animate-bingo-spin,
+  .animate-bingo-pop {
+    animation: none !important;
+  }
+  .warm-spark {
+    display: none;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1E8D7;
+}
+::-webkit-scrollbar-thumb {
+  background: #B8AD99;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8E836E;
+}

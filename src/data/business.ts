@@ -1,0 +1,118 @@
+import type { CustomerReview } from '../types';
+
+export const BUSINESS_INFO = {
+  brandName: 'Topa Caserita',
+  fullTitle: 'Topa Caserita — Pastas y Algo Más',
+  subtitle: 'Pastas Caseras · Lasagna al Vacío · Tartas · Pizzas, Empanadas, Fatay y Humitas',
+  tagline: 'Cocina casera hecha con amor para vos. 6 años en Grand Bourg, ahora en nuestro local de Lacroze 810.',
+  whatsappNumber: '5493875005657',
+  whatsappDisplay: '387 500-5657',
+  whatsappFullDisplay: '+54 9 387 500-5657',
+  secondaryPhone: '387 503-6600',
+  secondaryWhatsapp: '5493875036600',
+  instagramHandle: '@topa.caserita',
+  instagramUrl: 'https://www.instagram.com/topa.caserita/',
+  mapsUrl: 'https://maps.app.goo.gl/bghj2NGhtn6tUuoW7',
+  mapsEmbedUrl:
+    'https://www.google.com/maps?q=-24.7808572,-65.4484151&z=16&output=embed',
+  address: 'Av. Federico Lacroze 810, B° Grand Bourg',
+  addressShort: 'Lacroze 810, Grand Bourg',
+  addressLandmark: 'A pasos de Casa de Gobierno · Dúplex Grand Bourg',
+  city: 'Salta Capital, Argentina',
+  postalCode: 'A4400',
+  rating: 4.9,
+  reviewCount: 17,
+  yearsCraft: 6,
+  deliveryPromo: 'Envíos sin cargo en Grand Bourg y alrededores',
+  paymentMethodsLabel: 'Efectivo · Transferencia / Mercado Pago · Débito · Pagos NFC',
+  weeklyHours: [
+    { day: 'Lunes', hours: 'Cerrado (Producción y amasado)', open: false },
+    { day: 'Martes', hours: '10:00 – 14:00  ·  18:00 – 22:00', open: true },
+    { day: 'Miércoles', hours: '10:00 – 14:00  ·  18:00 – 22:00', open: true },
+    { day: 'Jueves', hours: '10:00 – 14:00  ·  18:00 – 22:00', open: true },
+    { day: 'Viernes', hours: '10:00 – 14:00  ·  18:00 – 22:00', open: true },
+    { day: 'Sábado', hours: '10:00 – 14:00  ·  18:00 – 22:00', open: true },
+    { day: 'Domingo (Día de Pastas)', hours: '10:00 – 14:00', open: true },
+  ],
+  scheduleNote:
+    'Horarios oficiales de Topa Caserita en Lacroze 810, Grand Bourg. Llamanos o escribinos — nos encanta recibir consultas y reservar tus pastas para el domingo.',
+  deliveryZones: [
+    'Grand Bourg (Envío sin cargo)',
+    'Tres Cerritos',
+    'Centro',
+    'San Lorenzo',
+    'Zona Oeste',
+    'Otro barrio (consultar)',
+  ],
+  timeSlots: [
+    'Almuerzo · Turno Mañana (10:00 – 14:00 hs)',
+    'Cena · Turno Tarde / Noche (18:00 – 22:00 hs)',
+    'Reserva Domingo de Pastas (10:00 – 14:00 hs)',
+    'Coordinar día y horario por WhatsApp',
+  ],
+  storeHighlights: [
+    {
+      label: '6+ años en el barrio',
+      detail: 'Desde nuestra cocina familiar hasta nuestro primer local a la calle en Lacroze 810.',
+    },
+    {
+      label: 'Envíos sin cargo',
+      detail: 'Te llevamos tus pastas frescas o congeladas al vacío sin cargo en la zona.',
+    },
+    {
+      label: 'Frescas o al vacío',
+      detail: 'Llevá para cocinar hoy o stockeá el freezer con lasagnas, pizzas, tartas y empanadas.',
+    },
+  ],
+};
+
+export const CUSTOMER_REVIEWS: CustomerReview[] = [
+  {
+    author: 'Eloísa Acosta',
+    role: 'Cliente verificada · Google Maps',
+    timeAgo: 'Hace 6 meses',
+    rating: 5,
+    text: '¡Exquisita lasagna y excelente atención!',
+    highlight: 'Lasagna Casera',
+  },
+  {
+    author: 'Carlos Schwarz',
+    role: 'Cliente verificado · Google Maps',
+    timeAgo: 'Hace 11 meses',
+    rating: 5,
+    text: 'De las mejores pastas que he probado.',
+    highlight: 'Pastas Artesanales',
+  },
+  {
+    author: 'V S',
+    role: 'Local Guide · Google Maps',
+    timeAgo: 'Hace 5 meses',
+    rating: 5,
+    text: 'Hasta ahora probamos las pastas rellenas y lasagna, excelente, seguiremos probando otras cosas.',
+    highlight: 'Rellenas y Lasagna',
+  },
+  {
+    author: 'Martin Altamirano',
+    role: 'Cliente verificado · Google Maps',
+    timeAgo: 'Hace 2 años',
+    rating: 5,
+    text: '¡Tremendas pastas y humitas!',
+    highlight: 'Pastas y Humitas',
+  },
+  {
+    author: 'Hector Defrancesco',
+    role: 'Cliente verificado · Google Maps',
+    timeAgo: 'Hace 2 meses',
+    rating: 5,
+    text: '¡¡Muy buenas pastas!! ¡Excelente atención!',
+    highlight: 'Atención 5 estrellas',
+  },
+  {
+    author: 'Alejandra Paz',
+    role: 'Local Guide · Google Maps',
+    timeAgo: 'Hace 4 años',
+    rating: 5,
+    text: '¡¡¡Las más ricas pastas caseras!!! ¡¡¡Súper recomendado!!!',
+    highlight: 'Clásico de Grand Bourg',
+  },
+];

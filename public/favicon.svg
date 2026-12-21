@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#FBEAC3" stroke="#1E2A22" stroke-width="4" />
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#E5B230" stroke-width="1.5" stroke-dasharray="3 3" />
+  <!-- Minimalist skillet tossing pasta/ingredients -->
+  <path d="M31 66 C34 75 45 78 60 76 C73 74 82 69 85 62 L31 66 Z" fill="#1E2A22" />
+  <path d="M83 63 L100 57" stroke="#1E2A22" stroke-width="5" stroke-linecap="round" />
+  <ellipse cx="47" cy="49" rx="5.5" ry="3.5" transform="rotate(-18 47 49)" fill="#C2492B" />
+  <ellipse cx="62" cy="43" rx="6" ry="3.8" transform="rotate(14 62 43)" fill="#E5B230" />
+  <circle cx="73" cy="51" r="3.5" fill="#4E664D" />
+  <path d="M52 33 C53 28 57 28 56 33" stroke="#1E2A22" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M64 30 C66 25 70 26 68 31" stroke="#1E2A22" stroke-width="2" stroke-linecap="round" fill="none" />
+  <text x="60" y="96" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="14" fill="#1E2A22">Topa</text>
+</svg>
