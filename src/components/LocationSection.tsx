@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/business';
 import { Reveal } from './Reveal';
+import { TopaCustomMap } from './TopaCustomMap';
 
 export const LocationSection: React.FC = () => {
   return (
@@ -152,16 +153,10 @@ export const LocationSection: React.FC = () => {
             </div>
           </Reveal>
 
-          {/* Right: Interactive Map + 3 Local Pillars */}
+          {/* Right: Custom Brand-Styled MapLibre Map + 3 Local Pillars */}
           <Reveal variant="right" delay={120} className="lg:col-span-6 flex flex-col gap-5">
-            <div className="relative z-0 isolate rounded-2xl overflow-hidden border border-[#DFD5C3] shadow-md bg-[#EAE2D3] flex-1 min-h-[320px] flex flex-col">
-              <iframe
-                title="Mapa Topa Caserita — Lacroze 810, Grand Bourg, Salta"
-                src={BUSINESS_INFO.mapsEmbedUrl}
-                className="w-full h-full min-h-[320px] border-0 relative z-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+            <div className="flex-1 min-h-[380px] sm:min-h-[430px] flex flex-col">
+              <TopaCustomMap />
             </div>
 
             <div className="rounded-2xl bg-[#18231C] text-white p-6 border border-white/10">

@@ -354,14 +354,16 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                     </div>
                   </button>
 
-                  {/* Expanded Product Grid */}
-                  {isOpen && (
-                    <div className="animate-soft-fade px-4 sm:px-6 pb-6 pt-2 border-t border-[#E4DAC8]">
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 pt-4">
-                        {items.map(renderProductCard)}
+                  {/* Smooth Glide Accordion Panel */}
+                  <div className="accordion-panel" data-open={isOpen}>
+                    <div className="accordion-inner">
+                      <div className="px-4 sm:px-6 pb-6 pt-2 border-t border-[#E4DAC8]">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 pt-4">
+                          {items.map(renderProductCard)}
+                        </div>
                       </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}

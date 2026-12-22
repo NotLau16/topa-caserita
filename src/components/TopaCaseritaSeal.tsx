@@ -16,7 +16,7 @@ export const TopaCaseritaSeal: React.FC<TopaCaseritaSealProps> = ({
       viewBox="0 0 120 120"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`topa-seal ${className}`}
       role="img"
       aria-label="Logo Topa Caserita — Pastas y Algo Más"
     >
@@ -32,8 +32,9 @@ export const TopaCaseritaSeal: React.FC<TopaCaseritaSealProps> = ({
         strokeDasharray="3 3"
       />
 
-      {/* Delicate steam curls */}
+      {/* Delicate animated steam curls */}
       <path
+        className="seal-steam-1"
         d="M44 29 C45 23 50 23 49 28"
         stroke="#18231C"
         strokeWidth="1.8"
@@ -41,6 +42,7 @@ export const TopaCaseritaSeal: React.FC<TopaCaseritaSealProps> = ({
         opacity="0.7"
       />
       <path
+        className="seal-steam-2"
         d="M59 24 C60 18 65 18 64 23"
         stroke="#18231C"
         strokeWidth="1.8"
@@ -48,28 +50,30 @@ export const TopaCaseritaSeal: React.FC<TopaCaseritaSealProps> = ({
         opacity="0.7"
       />
 
-      {/* Tossed pasta/ingredients above skillet */}
-      <ellipse
-        cx="46"
-        cy="45"
-        rx="6"
-        ry="3.6"
-        transform="rotate(-20 46 45)"
-        fill="#C2492B"
-      />
-      <ellipse
-        cx="61"
-        cy="38"
-        rx="6.8"
-        ry="4.2"
-        transform="rotate(12 61 38)"
-        fill="#E5B230"
-        stroke="#18231C"
-        strokeWidth="1.2"
-      />
-      <circle cx="74" cy="46" r="3.6" fill="#5A6E59" />
-      <circle cx="53" cy="52" r="2.2" fill="#18231C" opacity="0.7" />
-      <circle cx="67" cy="50" r="2" fill="#C2492B" opacity="0.85" />
+      {/* Tossed pasta/ingredients above skillet (playful toss on hover) */}
+      <g className="seal-toss">
+        <ellipse
+          cx="46"
+          cy="45"
+          rx="6"
+          ry="3.6"
+          transform="rotate(-20 46 45)"
+          fill="#C2492B"
+        />
+        <ellipse
+          cx="61"
+          cy="38"
+          rx="6.8"
+          ry="4.2"
+          transform="rotate(12 61 38)"
+          fill="#E5B230"
+          stroke="#18231C"
+          strokeWidth="1.2"
+        />
+        <circle cx="74" cy="46" r="3.6" fill="#5A6E59" />
+        <circle cx="53" cy="52" r="2.2" fill="#18231C" opacity="0.7" />
+        <circle cx="67" cy="50" r="2" fill="#C2492B" opacity="0.85" />
+      </g>
 
       {/* Minimalist black skillet tossing ingredients */}
       <path

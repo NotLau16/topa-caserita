@@ -50,7 +50,25 @@ export const Hero: React.FC = () => {
           <Reveal variant="up" delay={140}>
             <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.06] tracking-tight text-white">
               Pastas caseras, lasagna y{' '}
-              <span className="italic text-[#F4CA55]">delicias que salvan</span> tu mesa.
+              <span className="relative inline-block italic text-[#F4CA55]">
+                delicias que salvan
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 300 16"
+                  fill="none"
+                  className="pointer-events-none absolute -bottom-2 left-0 w-full h-3 sm:h-3.5"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    className="motion-brush-path"
+                    d="M3 10.5 C78 3.5, 205 2.5, 297 11"
+                    stroke="#C2492B"
+                    strokeWidth="4.2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>{' '}
+              tu mesa.
             </h1>
           </Reveal>
 
@@ -69,7 +87,7 @@ export const Hero: React.FC = () => {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href="#menu"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#C2492B] hover:bg-[#D65434] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#C2492B]/30 transition-all hover:-translate-y-0.5"
+                className="motion-cta-sheen inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#C2492B] hover:bg-[#D65434] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#C2492B]/30 transition-all hover:-translate-y-0.5"
               >
                 <span>Armar mi pedido ahora</span>
                 <ArrowRight className="w-4 h-4" />
@@ -90,6 +108,18 @@ export const Hero: React.FC = () => {
           </Reveal>
         </div>
       </div>
+
+      {/* Subtle animated scroll cue on desktop */}
+      <a
+        href="#menu"
+        aria-label="Deslizar al menú"
+        className="hidden lg:flex absolute bottom-6 right-8 flex-col items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#DCE2DA]/70 hover:text-[#F4CA55] transition-colors"
+      >
+        <span>Menú</span>
+        <span className="w-[1.5px] h-9 bg-white/18 rounded-full overflow-hidden block relative">
+          <span className="motion-scroll-line block w-full h-5 bg-[#F4CA55] rounded-full" />
+        </span>
+      </a>
     </section>
   );
 };

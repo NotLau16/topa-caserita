@@ -710,14 +710,23 @@ export const MealHelperSection: React.FC<MealHelperSectionProps> = ({ onAddSugge
                     </div>
                   </div>
 
-                  {/* Active Bingo Ball Badge */}
-                  <span
-                    className={`w-10 h-10 rounded-full bg-white border-2 border-[#18231C] text-[#18231C] font-mono text-xs font-extrabold flex items-center justify-center shrink-0 shadow-xs ${
-                      isSpinning ? 'animate-pulse' : 'animate-bingo-pop'
-                    }`}
-                    key={isSpinning ? 'spinning' : rec.ballNumber}
-                  >
-                    {spinNumber ?? rec.ballNumber}
+                  {/* Active Bingo Ball Badge with golden ripple on draw */}
+                  <span className="relative w-10 h-10 shrink-0 flex items-center justify-center">
+                    {!isSpinning && (
+                      <span
+                        key={`ripple-${rec.ballNumber}`}
+                        aria-hidden="true"
+                        className="motion-ripple pointer-events-none absolute inset-0 rounded-full border-2 border-[#C2492B]"
+                      />
+                    )}
+                    <span
+                      className={`relative w-10 h-10 rounded-full bg-white border-2 border-[#18231C] text-[#18231C] font-mono text-xs font-extrabold flex items-center justify-center shadow-xs ${
+                        isSpinning ? 'animate-pulse' : 'animate-bingo-pop'
+                      }`}
+                      key={isSpinning ? 'spinning' : rec.ballNumber}
+                    >
+                      {spinNumber ?? rec.ballNumber}
+                    </span>
                   </span>
                 </button>
               </div>

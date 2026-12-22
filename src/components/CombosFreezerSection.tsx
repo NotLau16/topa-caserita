@@ -20,9 +20,33 @@ export const CombosFreezerSection: React.FC<CombosFreezerSectionProps> = ({
       id="combos-freezer"
       className="py-14 sm:py-20 bg-[#18231C] text-white relative overflow-hidden"
     >
-      {/* Subtle warm radial glow */}
+      {/* Subtle gliding artisanal golden wave divider */}
       <div
-        className="pointer-events-none absolute -top-32 right-0 w-[420px] h-[420px] rounded-full opacity-20 blur-3xl"
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-3 overflow-hidden opacity-45"
+      >
+        <div className="motion-wave-track h-full">
+          {[0, 1].map((dup) => (
+            <svg
+              key={dup}
+              viewBox="0 0 1200 16"
+              preserveAspectRatio="none"
+              className="w-1/2 h-full shrink-0"
+              fill="none"
+            >
+              <path
+                d="M0 8 Q 75 1, 150 8 T 300 8 T 450 8 T 600 8 T 750 8 T 900 8 T 1050 8 T 1200 8"
+                stroke="#F4CA55"
+                strokeWidth="1.6"
+              />
+            </svg>
+          ))}
+        </div>
+      </div>
+
+      {/* Subtle breathing warm radial glow */}
+      <div
+        className="motion-ambient-orb pointer-events-none absolute -top-32 right-0 w-[420px] h-[420px] rounded-full blur-3xl"
         style={{ background: 'radial-gradient(circle, #F4CA55 0%, transparent 70%)' }}
         aria-hidden="true"
       />
